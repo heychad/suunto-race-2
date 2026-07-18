@@ -1,0 +1,26 @@
+{
+  "name": "Dice Roller",
+  "version": "1.0",
+  "author": "heychad",
+  "description": "Roll up to four dice from your wrist. Press the lap button (or tap ROLL on screen) to roll. Configure dice count and sides in the Suunto app.",
+  "type": "feature",
+  "usage": "workout",
+  "modificationTime": 1784332800,
+  "in": [
+    { "name": "duration", "source": "Activity/Current/Duration", "type": "subscribe" },
+    { "name": "altitude", "source": "Fusion/Altitude", "type": "subscribe" }
+  ],
+  "out": [
+    { "name": "die1" },
+    { "name": "die2" },
+    { "name": "die3" },
+    { "name": "die4" },
+    { "name": "total", "log": true },
+    { "name": "rolls", "log": true }
+  ],
+  "template": [{ "name": "t.html" }],
+  "settings": [
+    { "shownName": "Number of dice", "path": "num_dice", "type": "float", "min": 1, "max": 4 },
+    { "shownName": "Sides per die", "path": "sides", "type": "float", "min": 2, "max": 20 }
+  ]
+}

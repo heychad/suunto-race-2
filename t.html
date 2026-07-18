@@ -1,0 +1,40 @@
+<uiView>
+  <div class="suuntoplus">
+
+    <!-- Title -->
+    <div class="title" style="text-align: center;">DICE</div>
+    <div class="divider" style="width: 2px; height: 43%e;"></div>
+
+    <!-- Top row: die 1 / die 2 -->
+    <div class="field" style="left: 0%; top: 20%; width: 50%; height: 30%;">
+      <div class="label">D1</div>
+      <div class="value"><eval>{zapp_tl_input}</eval></div>
+    </div>
+    <div class="field" style="left: 50%; top: 20%; width: 50%; height: 30%;">
+      <div class="label">D2</div>
+      <div class="value"><eval>{zapp_tr_input}</eval></div>
+    </div>
+
+    <!-- Middle row: die 3 / die 4 -->
+    <div class="field" style="left: 0%; top: 50%; width: 50%; height: 25%;">
+      <div class="label">D3</div>
+      <div class="value"><eval>{zapp_ml_input}</eval></div>
+    </div>
+    <div class="field" style="left: 50%; top: 50%; width: 50%; height: 25%;">
+      <div class="label">D4</div>
+      <div class="value"><eval>{zapp_mr_input}</eval></div>
+    </div>
+
+    <!-- Bottom: total + roll button. The push button fires a lap trigger,
+         which main.js handles in onLap() to roll the dice. -->
+    <div class="field" style="left: 0%; top: 75%; width: 100%; height: 25%; text-align: center;">
+      <div class="label">TOTAL</div>
+      <div class="value"><eval>{zapp_bottom_input}</eval></div>
+    </div>
+
+    <userInput>
+      <pushButton onPress="$.put('Activity/Trigger', 24)">ROLL</pushButton>
+    </userInput>
+
+  </div>
+</uiView>
